@@ -202,11 +202,6 @@ nav a[aria-current="page"] {
   margin-top: 24px;
 }
 
-/* Linjeskift som bare gjelder på mobil */
-.mobil-br {
-  display: none;
-}
-
 .spor a {
   color: inherit;
   font-weight: bold;
@@ -433,8 +428,11 @@ footer p {
     border-width: 10px;
   }
 
-  .mobil-br {
-    display: inline;
+  /* "Spør gjerne" på egen linje med luft rundt */
+  .spor a {
+    display: block;
+    width: fit-content;
+    margin: 12px auto;
   }
 
   /* Hamburgermeny */
