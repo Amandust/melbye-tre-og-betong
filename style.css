@@ -202,6 +202,11 @@ nav a[aria-current="page"] {
   margin-top: 24px;
 }
 
+/* Linjeskift som bare gjelder på mobil */
+.mobil-br {
+  display: none;
+}
+
 .spor a {
   color: inherit;
   font-weight: bold;
@@ -426,6 +431,10 @@ footer p {
   /* Tynnere ramme rundt tjenester på mobil */
   .tjenester {
     border-width: 10px;
+  }
+
+  .mobil-br {
+    display: inline;
   }
 
   /* Hamburgermeny */
