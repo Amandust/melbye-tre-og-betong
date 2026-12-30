@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- stativ -->
+  <path d="M30 34 L16 57 M30 34 L46 57 M21 49 H41" fill="none" stroke="#464644" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- hjul -->
+  <circle cx="16" cy="56" r="6" fill="#1C1C1A"/>
+  <circle cx="16" cy="56" r="2" fill="#E8E6E1"/>
+  <path d="M42 59 H51" stroke="#464644" stroke-width="4" stroke-linecap="round"/>
+  <!-- trommel på skrå -->
+  <g transform="rotate(-35 31 27)">
+    <path d="M13 19 Q13 16 16 16 L34 12 L50 18 V36 L34 42 L16 38 Q13 38 13 35 Z" fill="#B87333"/>
+    <path d="M31 12.7 L37 13.1 V40.9 L31 41.3 Z" fill="#8A5426"/>
+    <ellipse cx="50" cy="27" rx="4" ry="9.5" fill="#1C1C1A"/>
+    <ellipse cx="50.5" cy="29" rx="2.4" ry="6" fill="#A9A7A2"/>
+  </g>
+</svg>

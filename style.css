@@ -1,4 +1,21 @@
 /* ============================================
+   FONT (ligger lokalt i mappa "fonter")
+   ============================================ */
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("fonter/barlow-condensed-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("fonter/barlow-condensed-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* ============================================
    FARGER (variabler)
    ============================================ */
 :root {
@@ -7,6 +24,7 @@
   --grå-mørk-mørk: #464644;
   --tre-varm: #B87333;
   --tre-varm-2: #A56A3A;
+  --tre-lys: #CB956B;   /* brun, stor tekst på mørk bakgrunn */
   --mørk-tekst: #1C1C1A;
   --lys-tekst: #D9D9D9;
 }
@@ -20,9 +38,15 @@
   box-sizing: border-box;
 }
 
+html {
+  font-size: 21px;
+  background-color: var(--grå-mørk-mørk);   /* fyller under footeren på korte sider */
+}
+
 body {
   font-family: "Barlow Condensed", sans-serif;
   color: var(--mørk-tekst);
+  background-color: #fff;
 }
 
 /* ============================================
@@ -30,6 +54,16 @@ body {
    ============================================ */
 nav {
   background-color: var(--grå-mørk-mørk);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+}
+
+.nav-logo img {
+  height: 42px;
+  width: auto;
+  display: block;
 }
 
 header {
@@ -43,13 +77,58 @@ nav ul {
   display: flex;
   gap: 24px;
   justify-content: flex-end;
-  padding: 16px;
+  padding: 0;
 }
 
 nav a {
   text-decoration: none;
-  color: var(--tre-varm);
+  color: var(--lys-tekst);
   font-weight: bold;
+}
+
+nav a:hover {
+  color: var(--tre-lys);
+}
+
+/* Siden du er på nå */
+nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-color: var(--tre-varm);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+
+/* --- Hamburgerknapp (vises bare på mobil) --- */
+.meny-knapp {
+  display: none;
+  width: 44px;
+  height: 44px;
+  padding: 10px 8px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.meny-knapp span {
+  display: block;
+  height: 3px;
+  margin: 5px 0;
+  border-radius: 2px;
+  background-color: var(--lys-tekst);
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+/* Strekene blir til et kryss når menyen er åpen */
+.meny-knapp[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+
+.meny-knapp[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+
+.meny-knapp[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
 }
 
 /* ============================================
@@ -62,8 +141,10 @@ nav a {
 }
 
 .hero img {
-  width: 444px;
-  margin-bottom: -33px;
+  width: 760px;
+  max-width: 100%;
+  height: auto;
+  margin-bottom: 36px;
 }
 
 .hero h1 {
@@ -81,16 +162,17 @@ nav a {
    ============================================ */
 .side-topp {
   text-align: center;
-  padding: 60px 20px;
+  padding: 55px 20px 20px;
   background-color: var(--grå-lys);
 }
 
 .side-topp p {
-  margin: 11px;
+  max-width: 500px;
+  margin: 11px auto;
 }
 
 .side-innhold {
-  padding: 50px 20px;
+  padding: 20px 20px 50px;
   text-align: center;
   background-color: var(--grå-lys);   
 }
@@ -112,24 +194,20 @@ nav a {
 
 .side-innhold li {
   padding: 10px 0;
-  border-bottom: 1px solid var(--grå-lys);
+  border-bottom: 1px solid #C9C6BF;
   font-size: 1.1rem;
 }
 
-.side-topp p {
-  margin: 11px;
+.spor {
+  margin-top: 24px;
 }
 
-
-.rad-1 {
-  margin-bottom: 16px;
-}
-
-.rad-1 img {
-  width: 100%;
-  height: 350px;
-  object-fit: cover;
-  border-radius: 6px;
+.spor a {
+  color: inherit;
+  font-weight: bold;
+  text-decoration-color: var(--tre-varm);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
 }
 
 /* ============================================
@@ -161,36 +239,6 @@ nav a {
   margin-bottom: 32px;
 }
 
-/* --- Galleri-container --- */
-.galleri {
-  max-width: 1000px;
-  margin: 0 auto;
-}
-
-/* --- Rader i galleriet --- */
-.rad-2 {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
-  margin-bottom: 16px;
-}
-
-.rad-3 {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  margin-bottom: 16px;
-}
-
-/* --- Bilder i radene --- */
-.rad-2 img,
-.rad-3 img {
-  width: 100%;
-  height: 250px;
-  object-fit: cover;
-  border-radius: 6px;
-}
-
 /* --- Tekstboks i galleriet --- */
 .tekstboks {
   background-color: var(--grå-mørk-mørk);
@@ -204,7 +252,7 @@ nav a {
 }
 
 .tekstboks h3 {
-  color: #B87333;
+  color: var(--tre-lys);
   text-align: center;
   margin-top: -33px;
   margin-bottom: 22px;
@@ -219,6 +267,26 @@ nav a {
   padding: 60px 20px;
 }
 
+.kontakt-info {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.kontakt .kontakt-info + p {
+  margin-top: 24px;
+}
+
+.kontakt p a,
+footer p a {
+  color: inherit;
+}
+
+.side-topp + .kontakt {
+  padding-top: 20px;
+}
+
 .kontakt h2 {
   margin-bottom: 12px;
 }
@@ -228,26 +296,81 @@ nav a {
   margin: 0 auto 24px;
 }
 
+/* --- Kontaktskjema --- */
 .kontakt form {
   max-width: 500px;
-  margin: 0 auto;
+  margin: 0 auto 50px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  text-align: left;
+  scroll-margin-top: 80px;   /* så toppmenyen ikke dekker skjemaet */
+}
+
+.kontakt label {
+  font-weight: bold;
+  margin-bottom: 4px;
 }
 
 .kontakt input,
 .kontakt textarea {
+  width: 100%;
   padding: 12px;
+  margin-bottom: 18px;
   border: 1px solid var(--grå-mørk);
   border-radius: 6px;
+  background-color: #fff;
+  color: var(--mørk-tekst);
   font-family: inherit;
   font-size: 1rem;
 }
 
 .kontakt textarea {
-  min-height: 120px;
+  min-height: 150px;
   resize: vertical;
+}
+
+.kontakt button {
+  border: 0;
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.kontakt button:disabled {
+  opacity: 0.6;
+}
+
+.kontakt .skjema-info {
+  margin: 10px 0 0;
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+.kontakt .skjema-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 18px 0 0;
+  padding-bottom: 6px;
+  text-align: left;
+  font-weight: bold;
+}
+
+.skjema-status img {
+  flex: none;
+}
+
+.skjema-status .hel,
+.skjema-status a {
+  white-space: nowrap;
+}
+
+.skjema-status a {
+  text-decoration-line: underline;
+  text-decoration-color: var(--tre-varm);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
 }
 
 /* ============================================
@@ -264,27 +387,18 @@ footer p {
   margin-bottom: 6px;
 }
 
-.footer-navn {
-  font-weight: bold;
-  font-size: 1.2rem;
-  color: var(--tre-varm);
-}
-
 /* ============================================
    MOBIL (skjermer under 700px)
    ============================================ */
 @media (max-width: 700px) {
 
-  /* Logo mindre så den får plass */
+  /* Logoen står allerede i menyen, så den skjules i hero */
   .hero img {
-    width: 80%;
-    max-width: 300px;
+    display: none;
   }
 
-  /* Galleri: alt i én kolonne, stablet */
-  .rad-2,
-  .rad-3 {
-    grid-template-columns: 1fr;
+  .hero h1 {
+    font-size: 1.6rem;
   }
 
   /* Tynnere ramme rundt tjenester på mobil */
@@ -292,10 +406,111 @@ footer p {
     border-width: 10px;
   }
 
-  /* Nav-lenker litt tettere */
+  /* Hamburgermeny */
+  .meny-knapp {
+    display: block;
+  }
+
   nav ul {
-    gap: 14px;
-    flex-wrap: wrap;
-    justify-content: center;
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: var(--grå-mørk-mørk);
+    border-top: 1px solid var(--grå-mørk);
+    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.25);
+  }
+
+  .meny-knapp[aria-expanded="true"] + ul {
+    display: block;
+  }
+
+  nav li a {
+    display: block;
+    padding: 14px 20px;
+    font-size: 1.2rem;
+  }
+}
+
+.footer-logo img {
+  width: 220px;
+  height: auto;
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+.side-bilder {
+  padding: 45px 20px 55px;
+}
+
+/* ============================================
+   KARUSELL (sveipe-galleri)
+   ============================================ */
+.karusell {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+  padding-bottom: 12px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+.karusell img {
+  flex: 0 0 auto;
+  height: 420px;
+  width: auto;
+  scroll-snap-align: center;
+  border-radius: 6px;
+}
+.karusell .tekstboks {
+  flex: 0 0 320px;
+  height: 420px;
+  padding: 20px 28px;
+  scroll-snap-align: center;
+}
+.karusell .tekstboks h3 {
+  margin-top: 0;
+}
+@media (max-width: 700px) {
+  .karusell img,
+  .karusell .tekstboks {
+    height: 300px;
+  }
+  .karusell .tekstboks {
+    flex: 0 0 260px;
+  }
+}
+
+/* På PC: alle bildene i rutenett (2 øverst, så 3, så 2), ingen rulling */
+@media (min-width: 701px) {
+  .karusell {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    overflow: visible;
+    padding-bottom: 0;
+  }
+  .karusell > * {
+    grid-column: span 3;
+  }
+  .karusell > :nth-child(3),
+  .karusell > :nth-child(4),
+  .karusell > :nth-child(5) {
+    grid-column: span 2;
+  }
+  /* Når det bare er fire bilder: 2 + 2 */
+  .karusell > :nth-child(3):nth-last-child(2),
+  .karusell > :nth-child(4):last-child {
+    grid-column: span 3;
+  }
+  .karusell img,
+  .karusell .tekstboks {
+    width: 100%;
+    height: 360px;
+  }
+  .karusell img {
+    object-fit: cover;
   }
 }

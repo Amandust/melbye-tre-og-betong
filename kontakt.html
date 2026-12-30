@@ -3,53 +3,82 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Melbye Tre og Betong</title>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <meta name="description" content="Kontakt Melbye Tre og Betong på Sør-Helgeland – ring eller send e-post for en uforpliktende prat om prosjektet ditt.">
+  <title>Kontakt – Melbye Tre og Betong</title>
+  <link rel="canonical" href="https://melbyetreogbetong.no/kontakt.html">
+  <link rel="icon" href="bilder/favikon.png">
+
+  <!-- Forhåndsvisning når lenken deles (Facebook, Messenger osv.) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="nb_NO">
+  <meta property="og:title" content="Kontakt – Melbye Tre og Betong">
+  <meta property="og:description" content="Kontakt Melbye Tre og Betong på Sør-Helgeland – ring eller send e-post for en uforpliktende prat om prosjektet ditt.">
+  <meta property="og:url" content="https://melbyetreogbetong.no/kontakt.html">
+  <meta property="og:image" content="https://melbyetreogbetong.no/bilder/delebilde.jpg">
+
+  <link rel="preload" href="fonter/barlow-condensed-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonter/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=14">
+  <script src="meny.js?v=2" defer></script>
+  <script src="skjema.js?v=4" defer></script>
 </head>
 <body>
 
   <!-- ===== TOPPMENY ===== -->
   <header>
     <nav>
-      <ul>
+      <a href="index.html" class="nav-logo"><img src="bilder/logo-lys.webp" alt="Melbye Tre og Betong" width="880" height="181"></a>
+      <button class="meny-knapp" type="button" aria-label="Meny" aria-expanded="false" aria-controls="meny">
+        <span></span><span></span><span></span>
+      </button>
+      <ul id="meny">
         <li><a href="index.html">Hjem</a></li>
         <li><a href="inne.html">Inne</a></li>
         <li><a href="ute.html">Ute</a></li>
-        <li><a href="#kontakt">Kontakt</a></li>
+        <li><a href="kontakt.html#skjema" aria-current="page">Kontakt</a></li>
       </ul>
     </nav>
   </header>
 
-     <!-- ===== KONTAKT skjema ===== -->
-  <section class="kontakt" id="kontakt">
-    <h2>Har du et prosjekt på gang?</h2>
-    <p>Ta en uforpliktende prat om hva du trenger — enten det er en idé, en skisse eller bare et spørsmål.</p>
+  <main>
 
-    <form action="https://formspree.io/f/DITT-ID" method="POST">
-      <input type="text" name="navn" placeholder="Navn" required>
-      <input type="text" name="kontakt" placeholder="Telefon eller e-post" required>
-      <textarea name="melding" placeholder="Hva kan vi hjelpe deg med?" required></textarea>
-      <button type="submit" class="knapp">Send</button>
-    </form>
-  </section> 
+    <!-- ===== TOPP ===== -->
+    <section class="side-topp">
+      <h1>Kontakt oss</h1>
+      <p>Har du et prosjekt på gang? Ta en uforpliktende prat om hva du trenger — enten det er en idé, en skisse eller bare et spørsmål.</p>
+    </section>
 
-  <!-- ===== KONTAKT 
-<section class="kontakt" id="kontakt">
-  <h2>Har du et prosjekt på gang?</h2>
-  <p>Ta en uforpliktende prat om hva du trenger — enten det er en idé, en skisse eller bare et spørsmål.</p>
+    <!-- ===== KONTAKT ===== -->
+    <section class="kontakt" id="kontakt">
+      <form id="skjema" action="mailto:post@melbyetreogbetong.no" method="post" enctype="text/plain">
+        <label for="navn">Navn</label>
+        <input type="text" id="navn" name="navn" autocomplete="name" required>
 
-  <div class="kontakt-info">
-    <a href="mailto:kontakt@melbyetreogbetong.no" class="knapp">Send e-post</a>
-    <a href="tel:+4795931652" class="knapp">Ring oss</a>
-  </div>
-</section> ===== -->
+        <label for="telefon">Telefon</label>
+        <input type="tel" id="telefon" name="telefon" autocomplete="tel" required>
 
-    <!-- ===== FOOTER ===== -->
+        <label for="melding">Hva trenger du hjelp til?</label>
+        <textarea id="melding" name="melding" required></textarea>
+
+        <button type="submit" class="knapp">Send melding</button>
+        <p class="skjema-info">Vi bruker opplysningene bare til å svare deg.</p>
+        <p class="skjema-status" role="status"></p>
+      </form>
+
+      <h2>Vil du heller ringe?</h2>
+      <div class="kontakt-info">
+        <a href="tel:+4795931652" class="knapp">Ring oss</a>
+      </div>
+      <p>Telefon: <a href="tel:+4795931652">959 31 652</a> · E-post: <a href="mailto:post@melbyetreogbetong.no">post@melbyetreogbetong.no</a><br>Sør-Helgeland — Sømna, Brønnøy og Bindal</p>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
   <footer>
-    <p class="footer-navn">Melbye Tre og Betong</p>
+    <a href="index.html" class="footer-logo"><img src="bilder/logo-lys.webp" alt="Melbye Tre og Betong" width="880" height="181"></a>
     <p>Org.nr: 938 229 805</p>
-    <p>Telefon: 959 31 652 · E-post: post@melbyetreogbetong.no</p>
+    <p>Telefon: <a href="tel:+4795931652">959 31 652</a> · E-post: <a href="mailto:post@melbyetreogbetong.no">post@melbyetreogbetong.no</a></p>
     <p>Sør-Helgeland — Sømna, Brønnøy, Bindal</p>
   </footer>
 

@@ -3,23 +3,43 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Melbye Tre og Betong – Ute</title>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <meta name="description" content="Restaurering, betongarbeid, steinmur og uteprosjekter på Sør-Helgeland – Melbye Tre og Betong.">
+  <title>Restaurering, betong og utearbeid – Melbye Tre og Betong</title>
+  <link rel="canonical" href="https://melbyetreogbetong.no/ute.html">
+  <link rel="icon" href="bilder/favikon.png">
+
+  <!-- Forhåndsvisning når lenken deles (Facebook, Messenger osv.) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="nb_NO">
+  <meta property="og:title" content="Restaurering, betong og utearbeid – Melbye Tre og Betong">
+  <meta property="og:description" content="Restaurering, betongarbeid, steinmur og uteprosjekter på Sør-Helgeland – Melbye Tre og Betong.">
+  <meta property="og:url" content="https://melbyetreogbetong.no/ute.html">
+  <meta property="og:image" content="https://melbyetreogbetong.no/bilder/delebilde.jpg">
+
+  <link rel="preload" href="fonter/barlow-condensed-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonter/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=14">
+  <script src="meny.js?v=2" defer></script>
 </head>
 <body>
 
   <!-- ===== TOPPMENY ===== -->
   <header>
     <nav>
-      <ul>
+      <a href="index.html" class="nav-logo"><img src="bilder/logo-lys.webp" alt="Melbye Tre og Betong" width="880" height="181"></a>
+      <button class="meny-knapp" type="button" aria-label="Meny" aria-expanded="false" aria-controls="meny">
+        <span></span><span></span><span></span>
+      </button>
+      <ul id="meny">
         <li><a href="index.html">Hjem</a></li>
         <li><a href="inne.html">Inne</a></li>
-        <li><a href="ute.html">Ute</a></li>
-        <li><a href="#kontakt">Kontakt</a></li>
+        <li><a href="ute.html" aria-current="page">Ute</a></li>
+        <li><a href="kontakt.html#skjema">Kontakt</a></li>
       </ul>
     </nav>
   </header>
+
+  <main>
 
   <!-- ===== TOPP ===== -->
   <section class="side-topp">
@@ -38,26 +58,17 @@
         <li>Brygger, boder og mindre konstruksjoner</li>
         <li>Terrasser og utearbeid</li>
       </ul>
-      <p class="spor">Trenger du noe annet? Spør gjerne — det meste lar seg løse.</p>
+      <p class="spor">Trenger du noe annet? <a href="kontakt.html#skjema">Spør gjerne</a> — det meste lar seg løse.</p>
     </div>
   </section>
 
   <!-- ===== BILDER ===== -->
   <section class="side-bilder">
-    <div class="galleri">
-
-      <!-- Restaurering -->
-      <div class="rad-2">
-        <img src="bilder/hus.jpg" alt="Restaurert eldre bolighus utvendig">
-        <img src="bilder/fjøs.jpg" alt="Restaurert fjøs med ny trapp">
-      </div>
-
-      <!-- Betong og kai -->
-      <div class="rad-2">
-        <img src="bilder/betong.jpg" alt="Steinmur og betongarbeid">
-        <img src="bilder/brygge.jpg" alt="Støpt kai med gjerde ved sjøen">
-      </div>
-
+    <div class="karusell" tabindex="0" role="region" aria-label="Bilder av utført arbeid">
+      <img src="bilder/hus.webp" alt="Restaurert eldre bolighus utvendig" width="1120" height="840">
+      <img src="bilder/fjos.webp" alt="Restaurert fjøs med ny trapp" width="1120" height="840">
+      <img src="bilder/betong.webp" alt="Steinmur og betongarbeid" width="1120" height="840" loading="lazy">
+      <img src="bilder/brygge.webp" alt="Støpt kai med gjerde ved sjøen" width="1120" height="840" loading="lazy">
     </div>
   </section>
 
@@ -66,16 +77,18 @@
     <h2>Har du et prosjekt på gang?</h2>
     <p>Ta en uforpliktende prat om hva du trenger — enten det er en idé, en skisse eller bare et spørsmål.</p>
     <div class="kontakt-info">
-      <a href="mailto:kontakt@melbyetreogbetong.no" class="knapp">Send e-post</a>
+      <a href="kontakt.html#skjema" class="knapp">Send melding</a>
       <a href="tel:+4795931652" class="knapp">Ring oss</a>
     </div>
   </section>
 
+  </main>
+
   <!-- ===== FOOTER ===== -->
   <footer>
-    <p class="footer-navn">Melbye Tre og Betong</p>
+    <a href="index.html" class="footer-logo"><img src="bilder/logo-lys.webp" alt="Melbye Tre og Betong" width="880" height="181"></a>
     <p>Org.nr: 938 229 805</p>
-    <p>Telefon: 959 31 652 · E-post: post@melbyetreogbetong.no</p>
+    <p>Telefon: <a href="tel:+4795931652">959 31 652</a> · E-post: <a href="mailto:post@melbyetreogbetong.no">post@melbyetreogbetong.no</a></p>
     <p>Sør-Helgeland — Sømna, Brønnøy, Bindal</p>
   </footer>
 
