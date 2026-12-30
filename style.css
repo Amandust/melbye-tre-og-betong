@@ -77,12 +77,68 @@ nav a {
 }
 
 /* ============================================
+   Topp delen på undersidene
+   ============================================ */
+.side-topp {
+  text-align: center;
+  padding: 60px 20px;
+  background-color: var(--grå-lys);
+}
+
+.side-topp p {
+  margin: 11px;
+}
+
+.side-innhold {
+  padding: 50px 20px;
+  text-align: center;
+  background-color: var(--grå-lys);   
+}
+
+.innhold-boks {
+  max-width: 600px;
+  margin: 0 auto;                      /* holder innholdet smalt + sentrert */
+}
+
+.side-innhold h2 {
+  margin-bottom: 24px;
+}
+
+.side-innhold ul {
+  list-style: none;
+  display: inline-block;
+  text-align: left;
+}
+
+.side-innhold li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--grå-lys);
+  font-size: 1.1rem;
+}
+
+.side-topp p {
+  margin: 11px;
+}
+
+
+.rad-1 {
+  margin-bottom: 16px;
+}
+
+.rad-1 img {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+/* ============================================
    KNAPP
    ============================================ */
 .knapp {
   display: inline-block;
   background-color: var(--tre-varm);
-  color: var(--lys-tekst);
+  color: var(--mørk-tekst);
   text-decoration: none;
   padding: 14px 32px;
   border-radius: 6px;
