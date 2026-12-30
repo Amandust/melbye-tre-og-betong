@@ -20,6 +20,22 @@ const BLANDER = `<img src="bilder/blander.svg" alt="" width="64" height="64">`;
 const TLF = `<a href="tel:+4795931652">959 31 652</a>`;
 const EPOST_LENKE = `<a href="mailto:${EPOST}">${EPOST}</a>`;
 
+const vindu = document.querySelector("#skjema-vindu");
+
+// På mobil vises meldingen i et vindu øverst, ellers under knappen
+function visMelding(html) {
+  const erMobil = window.matchMedia("(max-width: 700px)").matches;
+
+  if (erMobil && vindu.showModal) {
+    statusTekst.textContent = "";
+    vindu.querySelector(".vindu-tekst").innerHTML = html;
+    if (!vindu.open) vindu.showModal();
+  } else {
+    statusTekst.innerHTML = html;
+    statusTekst.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+}
+
 skjema.addEventListener("submit", async (e) => {
   e.preventDefault();
   const data = new FormData(skjema);
@@ -29,7 +45,7 @@ skjema.addEventListener("submit", async (e) => {
     const emne = `Henvendelse fra ${data.get("navn")}`;
     const tekst = `${data.get("melding")}\n\nNavn: ${data.get("navn")}\nTelefon: ${data.get("telefon")}`;
     location.href = `mailto:${EPOST}?subject=${encodeURIComponent(emne)}&body=${encodeURIComponent(tekst)}`;
-    statusTekst.innerHTML = `${BLANDER}<span>Meldingen åpnes i <span class="hel">e-postprogrammet</span> ditt. Trykk send der. Skjer det ingenting, ring ${TLF}.</span>`;
+    visMelding(`${BLANDER}<span>Meldingen åpnes i <span class="hel">e-postprogrammet</span> ditt. Trykk send der. Skjer det ingenting, ring ${TLF}.</span>`);
     return;
   }
 
@@ -44,10 +60,10 @@ skjema.addEventListener("submit", async (e) => {
     });
     if (!svar.ok) throw new Error(await svar.text());
     skjema.reset();
-    statusTekst.innerHTML = `${BLANDER}<span>Takk! Meldingen er sendt.</span>`;
+    visMelding(`${BLANDER}<span>Takk! Meldingen er sendt.</span>`);
   } catch (feil) {
     console.error(feil);
-    statusTekst.innerHTML = `<span>Meldingen ble ikke sendt. Ring ${TLF} eller skriv til ${EPOST_LENKE}.</span>`;
+    visMelding(`<span>Meldingen ble ikke sendt. Ring ${TLF} eller skriv til ${EPOST_LENKE}.</span>`);
   } finally {
     sendKnapp.disabled = false;
   }

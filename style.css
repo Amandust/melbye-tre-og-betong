@@ -367,10 +367,32 @@ footer p a {
 }
 
 .skjema-status a {
+  color: inherit;
   text-decoration-line: underline;
   text-decoration-color: var(--tre-varm);
   text-decoration-thickness: 3px;
   text-underline-offset: 4px;
+}
+
+/* --- Vindu etter sending (mobil) --- */
+#skjema-vindu {
+  width: calc(100% - 32px);
+  max-width: 420px;
+  margin: 76px auto auto;   /* øverst, så e-postvalget nederst ikke dekker det */
+  padding: 8px 20px 20px;
+  border: 0;
+  border-top: 6px solid var(--tre-varm);
+  border-radius: 6px;
+  background-color: #fff;
+  color: var(--mørk-tekst);
+}
+
+#skjema-vindu::backdrop {
+  background-color: rgba(0, 0, 0, 0.55);
+}
+
+#skjema-vindu form {
+  margin: 14px 0 0;
 }
 
 /* ============================================
@@ -428,6 +450,7 @@ footer p {
 
   nav li a {
     display: block;
+    text-align: right;
     padding: 14px 20px;
     font-size: 1.2rem;
   }
