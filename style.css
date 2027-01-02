@@ -393,11 +393,11 @@ footer p a {
   text-underline-offset: 4px;
 }
 
-/* --- Vindu etter sending (mobil) --- */
+/* --- Vindu etter sending --- */
 #skjema-vindu {
   width: calc(100% - 32px);
   max-width: 420px;
-  margin: 76px auto auto;   /* øverst, så e-postvalget nederst ikke dekker det */
+  margin: auto;
   padding: 8px 20px 20px;
   border: 0;
   border-top: 6px solid var(--tre-varm);
@@ -412,6 +412,12 @@ footer p a {
 
 #skjema-vindu form {
   margin: 14px 0 0;
+}
+
+@media (max-width: 700px) {
+  #skjema-vindu {
+    margin-top: 76px;   /* øverst, så e-postvalget nederst ikke dekker det */
+  }
 }
 
 /* ============================================

@@ -22,17 +22,14 @@ const EPOST_LENKE = `<a href="mailto:${EPOST}">${EPOST}</a>`;
 
 const vindu = document.querySelector("#skjema-vindu");
 
-// På mobil vises meldingen i et vindu øverst, ellers under knappen
+// Meldingen vises i et vindu. Gamle nettlesere får den under knappen i stedet.
 function visMelding(html) {
-  const erMobil = window.matchMedia("(max-width: 700px)").matches;
-
-  if (erMobil && vindu.showModal) {
+  if (vindu.showModal) {
     statusTekst.textContent = "";
     vindu.querySelector(".vindu-tekst").innerHTML = html;
     if (!vindu.open) vindu.showModal();
   } else {
     statusTekst.innerHTML = html;
-    statusTekst.scrollIntoView({ block: "nearest", behavior: "smooth" });
   }
 }
 
